@@ -37,7 +37,7 @@
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate leading-tight">Mi Pulpería</h1>
+            <h1 id="header-store-name" class="text-base sm:text-lg font-bold text-slate-900 truncate leading-tight">Mi Pulpería</h1>
             <span id="sync-status-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">Conectando...</span>
           </div>
           <p class="text-xs text-slate-500 hidden sm:block" id="header-stats">Cargando...</p>
@@ -346,7 +346,7 @@
   </div>
 
   <!-- MODAL: ESCÁNER DE CÓDIGO DE BARRAS -->
-  <div id="modal-scanner" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="modal-scanner" class="hidden fixed inset-0 z-[60] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
@@ -442,10 +442,26 @@
 
       <form id="product-form" class="space-y-3.5">
         <input type="hidden" id="prod-id" />
+
+        <!-- Paso 1: Código de barras con botón grande Escanear -->
+        <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="block text-xs font-bold text-indigo-950" for="prod-code">1. Código de barras (opcional)</label>
+            <button type="button" id="btn-gen-code" class="text-[11px] font-semibold text-emerald-700 hover:underline">Generar automático</button>
+          </div>
+          <div class="flex gap-2">
+            <input type="text" id="prod-code" placeholder="Escanea o deja vacío si no tiene" class="flex-1 px-3 py-2 bg-white border border-indigo-200 rounded-xl text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button type="button" id="btn-prod-scan" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shrink-0 shadow-sm transition">
+              <i data-lucide="scan-barcode" class="w-4 h-4"></i>
+              <span>Escanear</span>
+            </button>
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-slate-700 mb-1" for="prod-name">Nombre del producto *</label>
-            <input type="text" id="prod-name" required placeholder="Ej. Queso Seco Artesanal" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white" />
+            <label class="block text-xs font-semibold text-slate-700 mb-1" for="prod-name">2. Nombre del producto *</label>
+            <input type="text" id="prod-name" required placeholder="Ej. Coca-Cola 600ml" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1" for="prod-emoji">Ícono</label>
@@ -454,18 +470,6 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <div class="flex items-center justify-between mb-1">
-              <label class="block text-xs font-semibold text-slate-700" for="prod-code">Código de barras (opcional)</label>
-              <div class="flex items-center gap-2.5">
-                <button type="button" id="btn-prod-scan" class="text-[11px] font-semibold text-indigo-600 hover:underline flex items-center gap-0.5">
-                  <i data-lucide="scan-barcode" class="w-3 h-3"></i> Escanear
-                </button>
-                <button type="button" id="btn-gen-code" class="text-[11px] font-semibold text-emerald-700 hover:underline">Generar</button>
-              </div>
-            </div>
-            <input type="text" id="prod-code" placeholder="Dejar vacío si no tiene" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white" />
-          </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1" for="prod-category">Categoría</label>
             <select id="prod-category" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white">
@@ -583,15 +587,41 @@
         </button>
       </div>
 
-      <!-- Usuario Activo -->
+      <!-- Cambiar / Entrar a Pulpería (Multi-tienda) -->
+      <div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-200 space-y-2.5">
+        <div>
+          <h4 class="text-xs font-bold text-indigo-950">Pulpería / Cuenta Actual</h4>
+          <p class="text-[11px] text-indigo-800/80 mt-0.5">Cada código guarda su propio inventario y ventas aparte. Usa el mismo código en dos teléfonos para ver lo mismo.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-semibold text-indigo-900 mb-0.5" for="store-code-input">Código único de pulpería</label>
+            <input type="text" id="store-code-input" placeholder="ej. pulperia1" class="w-full px-3 py-1.5 bg-white border border-indigo-200 rounded-xl text-xs font-mono font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-indigo-900 mb-0.5" for="store-name-input">Nombre de la pulpería</label>
+            <input type="text" id="store-name-input" placeholder="ej. Mi Pulpería" class="w-full px-3 py-1.5 bg-white border border-indigo-200 rounded-xl text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-indigo-900 mb-0.5" for="store-pass-input">Contraseña de esta pulpería</label>
+          <input type="password" id="store-pass-input" placeholder="Escribe la contraseña (o crea una nueva)" class="w-full px-3 py-1.5 bg-white border border-indigo-200 rounded-xl text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div class="flex gap-2">
+          <button type="button" id="btn-switch-store" class="flex-1 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition">Entrar / Guardar</button>
+          <button type="button" id="btn-logout-store" class="px-3 py-2 bg-white hover:bg-rose-50 border border-rose-200 text-rose-600 text-xs font-bold rounded-xl transition">Cerrar sesión</button>
+        </div>
+      </div>
+
+      <!-- Usuario Activo dentro de esta pulpería -->
       <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
-        <label class="block text-xs font-bold text-slate-700" for="active-user-select">Usuario / Cajero activo</label>
+        <label class="block text-xs font-bold text-slate-700" for="active-user-select">Cajero activo en esta pulpería</label>
         <div class="flex gap-2">
           <select id="active-user-select" class="flex-1 px-3 py-2 bg-white border border-slate-200 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
         </div>
         <div class="flex gap-2">
-          <input type="text" id="new-user-input" placeholder="Nuevo usuario (ej. Cajero 1)" class="flex-1 px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          <button type="button" id="btn-add-user" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition">Agregar</button>
+          <input type="text" id="new-user-input" placeholder="Nuevo cajero (ej. María)" class="flex-1 px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <button type="button" id="btn-add-user" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-xl transition">Agregar</button>
         </div>
       </div>
 
@@ -634,6 +664,36 @@
     </div>
   </div>
 
+  <!-- MODAL: LOGIN DE PULPERÍA -->
+  <div id="modal-login" class="hidden fixed inset-0 z-[70] bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <div class="text-center space-y-1">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center mx-auto shadow-sm">
+          <i data-lucide="lock" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-lg font-extrabold text-slate-900 pt-1">Entrar a tu Pulpería</h3>
+        <p class="text-xs text-slate-500">Ingresa tu código y contraseña. Si el código es nuevo, se creará con esa contraseña.</p>
+      </div>
+      <form id="login-form" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1" for="login-code">Código de pulpería *</label>
+          <input type="text" id="login-code" required placeholder="ej. pulperia1" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1" for="login-pass">Contraseña *</label>
+          <input type="password" id="login-pass" required placeholder="••••••••" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1" for="login-name">Nombre (si es nueva)</label>
+          <input type="text" id="login-name" placeholder="ej. Mi Pulpería" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <button type="submit" id="btn-login-submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl shadow-sm transition">
+          Entrar
+        </button>
+      </form>
+    </div>
+  </div>
+
   <!-- TOAST -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
@@ -651,7 +711,10 @@
 
     const DEFAULT_PRODUCTS = [];
 
+    const STORE_SESSION_KEY = 'mi_pulperia_active_store';
     let state = {
+      storeCode: 'pulperia1',
+      storeName: 'Mi Pulpería',
       products: [],
       cart: [],
       sales: [],
@@ -672,9 +735,102 @@
     let html5QrScanner = null;
     let scannerTarget = 'pos'; // 'pos', 'supplier', or 'product'
 
-    function loadState() {
+    function getStoreStorageKey() {
+      return `${STORAGE_KEY}_${state.storeCode}`;
+    }
+
+    function loadStoreSession() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const rawSess = localStorage.getItem(STORE_SESSION_KEY);
+        if (rawSess) {
+          const sess = JSON.parse(rawSess);
+          if (sess.storeCode) state.storeCode = sess.storeCode;
+          if (sess.storeName) state.storeName = sess.storeName;
+        }
+      } catch (e) {}
+    }
+
+    function saveStoreSession() {
+      try {
+        localStorage.setItem(STORE_SESSION_KEY, JSON.stringify({
+          storeCode: state.storeCode,
+          storeName: state.storeName
+        }));
+      } catch (e) {}
+    }
+
+    function simpleHash(str) {
+      let h = 5381;
+      for (let i = 0; i < str.length; i++) {
+        h = ((h << 5) + h) ^ str.charCodeAt(i);
+      }
+      return 'h_' + (h >>> 0).toString(36);
+    }
+
+    async function authenticateAndEnterStore(rawCode, password, newName) {
+      const code = rawCode.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+      if (!code || !password) {
+        showToast('Ingresa el código de pulpería y la contraseña', 'warning');
+        return false;
+      }
+      const passHash = simpleHash(password);
+      const cfgId = `${code}::__STORE_CONFIG__`;
+      let finalName = newName.trim() || 'Mi Pulpería';
+
+      if (sb) {
+        try {
+          const { data, error } = await sb.from('products').select('id,code,name').eq('id', cfgId).maybeSingle();
+          if (!error && data) {
+            if (data.code && data.code !== passHash) {
+              showToast('Contraseña incorrecta para esta pulpería', 'error');
+              return false;
+            }
+            finalName = data.name || finalName;
+          } else if (!error && !data) {
+            await sb.from('products').upsert([{
+              id: cfgId,
+              code: passHash,
+              name: finalName,
+              category: '__SYS__',
+              unit_type: 'unit',
+              price: 0,
+              cost: 0,
+              stock: 0,
+              min_stock: 0,
+              supplier: '',
+              emoji: '🔒'
+            }]);
+          }
+        } catch (e) { /* fallback to local check below */ }
+      }
+
+      const localPassKey = `mi_pulperia_pass_${code}`;
+      try {
+        const savedHash = localStorage.getItem(localPassKey);
+        if (savedHash && savedHash !== passHash && !sb) {
+          showToast('Contraseña incorrecta para esta pulpería', 'error');
+          return false;
+        }
+        localStorage.setItem(localPassKey, passHash);
+      } catch (e) {}
+
+      state.storeCode = code;
+      state.storeName = finalName;
+      state.cart = [];
+      state.products = [];
+      state.sales = [];
+      state.supplierEntries = [];
+      saveStoreSession();
+      loadState();
+      renderAll();
+      await syncFromSupabase(false);
+      return true;
+    }
+
+    function loadState() {
+      loadStoreSession();
+      try {
+        const raw = localStorage.getItem(getStoreStorageKey());
         if (raw) {
           const parsed = JSON.parse(raw);
           state.products = Array.isArray(parsed.products) ? parsed.products : [];
@@ -691,8 +847,9 @@
     }
 
     function saveState() {
+      saveStoreSession();
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        localStorage.setItem(getStoreStorageKey(), JSON.stringify({
           products: state.products,
           sales: state.sales,
           supplierEntries: state.supplierEntries,
@@ -714,8 +871,11 @@
       el.textContent = text;
     }
 
+    const prefixId = (id) => id.includes('::') ? id : `${state.storeCode}::${id}`;
+    const stripId = (id) => id.includes('::') ? id.split('::').slice(1).join('::') : id;
+
     const toDbProduct = (p) => ({
-      id: p.id,
+      id: prefixId(p.id),
       code: p.code || '',
       name: p.name,
       category: p.category,
@@ -729,7 +889,7 @@
     });
 
     const fromDbProduct = (r) => ({
-      id: r.id,
+      id: stripId(r.id),
       code: r.code || '',
       name: r.name,
       category: r.category,
@@ -743,7 +903,7 @@
     });
 
     const toDbSale = (s) => ({
-      id: s.id,
+      id: prefixId(s.id),
       date: s.date,
       user_name: s.user || 'Dueño',
       items: s.items,
@@ -753,7 +913,7 @@
     });
 
     const fromDbSale = (r) => ({
-      id: r.id,
+      id: stripId(r.id),
       date: r.date,
       user: r.user_name || 'Dueño',
       items: Array.isArray(r.items) ? r.items : [],
@@ -763,7 +923,7 @@
     });
 
     const toDbEntry = (e) => ({
-      id: e.id,
+      id: prefixId(e.id),
       date: e.date,
       supplier: e.supplier,
       product_id: e.productId,
@@ -775,7 +935,7 @@
     });
 
     const fromDbEntry = (r) => ({
-      id: r.id,
+      id: stripId(r.id),
       date: r.date,
       supplier: r.supplier,
       productId: r.product_id,
@@ -793,16 +953,17 @@
       }
       setSyncStatus('syncing', 'Sincronizando...');
       try {
+        const pattern = `${state.storeCode}::%`;
         const [pRes, sRes, eRes] = await Promise.all([
-          sb.from('products').select('*').order('name', { ascending: true }),
-          sb.from('sales').select('*').order('date', { ascending: false }).limit(200),
-          sb.from('supplier_entries').select('*').order('date', { ascending: false }).limit(200)
+          sb.from('products').select('*').like('id', pattern).order('name', { ascending: true }),
+          sb.from('sales').select('*').like('id', pattern).order('date', { ascending: false }).limit(200),
+          sb.from('supplier_entries').select('*').like('id', pattern).order('date', { ascending: false }).limit(200)
         ]);
         if (pRes.error) throw pRes.error;
         if (sRes.error) throw sRes.error;
         if (eRes.error) throw eRes.error;
 
-        state.products = (pRes.data || []).map(fromDbProduct);
+        state.products = (pRes.data || []).filter(r => r.category !== '__SYS__' && !String(r.id).endsWith('::__STORE_CONFIG__')).map(fromDbProduct);
         state.sales = (sRes.data || []).map(fromDbSale);
         state.supplierEntries = (eRes.data || []).map(fromDbEntry);
         saveState();
@@ -827,7 +988,7 @@
     async function dbDeleteProduct(id) {
       if (!sb) return;
       try {
-        const { error } = await sb.from('products').delete().eq('id', id);
+        const { error } = await sb.from('products').delete().eq('id', prefixId(id));
         if (error) throw error;
       } catch (e) { setSyncStatus('offline', 'Sin conexión'); }
     }
@@ -916,7 +1077,8 @@
 
       document.getElementById('header-stats').textContent =
         `Hoy: ${todaySales.length} ventas (${fmtMoney(todayTotal)}) · ${state.products.length} productos`;
-      document.getElementById('header-user-name').textContent = state.currentUser;
+      document.getElementById('header-store-name').textContent = state.storeName || 'Mi Pulpería';
+      document.getElementById('header-user-name').textContent = `${state.currentUser} (${state.storeCode})`;
 
       const badge = document.getElementById('low-stock-nav-badge');
       if (lowCount > 0) {
@@ -1877,8 +2039,39 @@
       document.getElementById('btn-sync-now').addEventListener('click', () => syncFromSupabase(false));
       document.getElementById('btn-open-users-sync').addEventListener('click', () => {
         renderUsersSelect();
+        document.getElementById('store-code-input').value = state.storeCode;
+        document.getElementById('store-name-input').value = state.storeName;
+        document.getElementById('store-pass-input').value = '';
         document.getElementById('import-code-input').value = '';
         openModal('modal-users-sync');
+      });
+      document.getElementById('btn-switch-store').addEventListener('click', async () => {
+        const rawCode = document.getElementById('store-code-input').value;
+        const newName = document.getElementById('store-name-input').value;
+        const pass = document.getElementById('store-pass-input').value;
+        const ok = await authenticateAndEnterStore(rawCode, pass, newName);
+        if (ok) closeModal('modal-users-sync');
+      });
+      document.getElementById('btn-logout-store').addEventListener('click', () => {
+        try { localStorage.removeItem(STORE_SESSION_KEY); } catch (e) {}
+        state.cart = [];
+        state.products = [];
+        state.sales = [];
+        state.supplierEntries = [];
+        renderAll();
+        closeModal('modal-users-sync');
+        document.getElementById('login-code').value = '';
+        document.getElementById('login-pass').value = '';
+        document.getElementById('login-name').value = '';
+        openModal('modal-login');
+      });
+      document.getElementById('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const rawCode = document.getElementById('login-code').value;
+        const pass = document.getElementById('login-pass').value;
+        const newName = document.getElementById('login-name').value;
+        const ok = await authenticateAndEnterStore(rawCode, pass, newName);
+        if (ok) closeModal('modal-login');
       });
       document.getElementById('active-user-select').addEventListener('change', (e) => {
         state.currentUser = e.target.value;
